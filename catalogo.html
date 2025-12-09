@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L Desapego - Catálogo</title>
+  <link rel="shortcut icon" href="./src/imagens/logolala.png" type="image/x-icon">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"
+    integrity="sha512-TPh2Oxlg1zp+kz3nFA0C5vVC6leG/6mm1z9+mA81MI5eaUVqasPLO8Cuk4gUfP5etR73rgU/8PNMsSesoQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://kit.fontawesome.com/7ed3b50e57.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background-color: rgb(85, 23, 6);
+      background-size: cover;
+      background-position: center;
+    }
+    li {
+      list-style: none;
+    }
+    a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+    }
+    a:hover {
+      color: #5f0a14;
+    }
+    header {
+      position: relative;
+      padding: 0 2rem;
+      background-color: rgba(85, 23, 6, 0.95);
+    }
+    .navbar {
+      width: 100%;
+      height: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar .logo a {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .navbar .links {
+      display: flex;
+      gap: 2rem;
+    }
+    .navbar .toggle_btn {
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+    }
+    .action_btn {
+      background-color: #5f0a14;
+      color: #fff;
+      border-radius: 30px;
+      padding: 0.5rem 1rem;
+      border: none;
+      outline: none;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: scale 0.2s ease;
+    }
+    .action_btn:hover {
+      scale: 1.05;
+      color: #fff;
+    }
+    .action_btn:active {
+      scale: 0.95;
+    }
+    .dropdown_menu {
+      display: none;
+      position: absolute;
+      right: 2rem;
+      top: 60px;
+      height: 0;
+      width: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: height 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+    }
+    .dropdown_menu.open {
+      height: 240px;
+    }
+    .dropdown_menu li {
+      padding: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dropdown_menu .action_btn {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    
+    /* Estilos do Catálogo */
+    section#catalogo {
+      min-height: calc(100vh - 60px);
+      padding: 3rem 2rem;
+    }
+    .catalogo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .catalogo-header {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 3rem;
+    }
+    .catalogo-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .catalogo-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .produto-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .produto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    .produto-imagem {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+    .produto-imagem::after {
+      content: '👗';
+      position: absolute;
+      font-size: 6rem;
+      opacity: 0.2;
+    }
+    .produto-info {
+      padding: 1.5rem;
+    }
+    .produto-titulo {
+      font-size: 1.3rem;
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    .produto-descricao {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .produto-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .produto-preco {
+      font-size: 1.5rem;
+      color: #5f0a14;
+      font-weight: bold;
+    }
+    .btn-comprar {
+      background-color: #25D366;
+      color: #fff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .btn-comprar:hover {
+      background-color: #128C7E;
+      transform: scale(1.05);
+      color: #fff;
+    }
+    .btn-comprar i {
+      font-size: 1.1rem;
+    }
+    
+    @media(max-width: 992px) {
+      .navbar .links,
+      .navbar .action_btn {
+        display: none;
+      }
+      .navbar .toggle_btn {
+        display: block;
+      }
+      .dropdown_menu {
+        display: block;
+      }
+      .produtos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+      .catalogo-header h1 {
+        font-size: 2rem;
+      }
+    }
+    @media(max-width: 576px) {
+      .dropdown_menu {
+        left: 2rem;
+        width: unset;
+      }
+      .produtos-grid {
+        grid-template-columns: 1fr;
+      }
+      .catalogo-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo"><a href="index.html">Desapego de Armário</a></div>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="https://wa.me/5593991514949">Contato</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="https://www.instagram.com/desapego_doarmario/">Instagram</a></li>
+      </ul>
+      <a href="https://wa.me/5593991514949" class="action_btn">Compre Agora</a>
+      <div class="toggle_btn">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+    <div class="dropdown_menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="https://wa.me/5593991514949">Contato</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="https://www.instagram.com/desapego_doarmario/">Instagram</a></li>
+      <li><a href="https://wa.me/5593991514949" class="action_btn">Comprar Agora</a></li>
+    </div>
+  </header>
+  
+  <main>
+    <section id="catalogo">
+      <div class="catalogo-container">
+        <div class="catalogo-header">
+          <h1>Nosso Catálogo</h1>
+          <p>Confira nossas peças selecionadas com carinho</p>
+        </div>
+        
+        <div class="produtos-grid">
+          <!-- Produto 1 -->
+          <div class="produto-card">
+            <div class="produto-imagem" style="background-image: url(./src/imagens/roupalala1.jpg);">
+            </div>
+            <div class="produto-info">
+              <h3 class="produto-titulo">Conjunto top e Calça</h3>
+              <p class="produto-descricao">Conjuntinho lindo, perfeito para toda ocasião. Tamanho M, tecido leve e confortável, cor rosa.</p>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ 75,00</span>
+                <a href="https://wa.me/5593991514949?text=Olá! Tenho interesse na Conjuntinho rosa - R$ 75,00" class="btn-comprar">
+                  <i class="fab fa-whatsapp"></i>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produto 2 -->
+          <div class="produto-card">
+            <div class="produto-imagem" style="background-image: url(./src/imagens/roupalala2.jpg);">
+            </div>
+            <div class="produto-info">
+              <h3 class="produto-titulo">Conjunto alfaiataria</h3>
+              <p class="produto-descricao">Conjunto casual. Tamanho M, cor preto.</p>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ 60,00</span>
+                <a href="https://wa.me/5593991514949?text=Olá! Tenho interesse no Vestido Longo - R$ 60,00" class="btn-comprar">
+                  <i class="fab fa-whatsapp"></i>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produto 3 -->
+          <div class="produto-card">
+            <div class="produto-imagem" style="background-image: url(./src/imagens/roupalala3.jpg);">
+            </div>
+            <div class="produto-info">
+              <h3 class="produto-titulo">Conjunto top e saia</h3>
+              <p class="produto-descricao">Conjuntinho top e saia, cor marrom. Tamanho M, super confortável.</p>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ 50,00</span>
+                <a href="https://wa.me/5593991514949?text=Olá! Tenho interesse na Calça Jeans - R$ 50,00" class="btn-comprar">
+                  <i class="fab fa-whatsapp"></i>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produto 4 -->
+          <div class="produto-card">
+            <div class="produto-imagem" style="background-image: url(./src/imagens/roupalala4.jpg);">
+            </div>
+            <div class="produto-info">
+              <h3 class="produto-titulo">Macacão</h3>
+              <p class="produto-descricao">Macacão, cor verde. Tamanho M, material de alta qualidade.</p>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ 70,00</span>
+                <a href="https://wa.me/5593991514949?text=Olá! Tenho interesse no Casaco de Frio - R$ 70,00" class="btn-comprar">
+                  <i class="fab fa-whatsapp"></i>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produto 5 -->
+          <div class="produto-card">
+            <div class="produto-imagem" style="background-image: url(./src/imagens/roupalala5.jpg);">
+            </div>
+            <div class="produto-info">
+              <h3 class="produto-titulo">Macaquinho Floral</h3>
+              <p class="produto-descricao">Macaquinho Floral. Tamanho M, cor amarelo-mostarda com estampa Floral.</p>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ 40,00</span>
+                <a href="https://wa.me/5593991514949?text=Olá! Tenho interesse na Saia Midi - R$ 40,00" class="btn-comprar">
+                  <i class="fab fa-whatsapp"></i>
+                  Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produto 6 -->
+         
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.querySelector('.toggle_btn')
+    const toggleBtnIcon = document.querySelector('.toggle_btn i')
+    const dropDownMenu = document.querySelector('.dropdown_menu')
+    
+    toggleBtn.onclick = function () {
+      dropDownMenu.classList.toggle('open')
+      const isOpen = dropDownMenu.classList.contains('open')
+      toggleBtnIcon.classList = isOpen
+        ? 'fa-solid fa-xmark'
+        : 'fa-solid fa-bars'
+    }
+  </script>
+</body>
+</html>
